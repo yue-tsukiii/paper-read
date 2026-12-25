@@ -1,18 +1,37 @@
 # paper-read
 
-陪一个外行，读懂一篇陌生领域的论文。给 Claude Code 用的 skill。
+陪一个外行，读懂一篇陌生领域的论文。给 AI 用的 skill：装上以后，你的 AI 就会照这套方法带你读。
 
 外行读不懂论文，常常是因为不知道这个领域之前发生过什么，也不知道该问什么。直接要一份总结，补不上这一段。所以 paper-read 先问你懂多少，再把缺的讲给你听，最后写成一份每句话都能查到出处的报告。
 
-*A Claude Code skill that walks a newcomer through a paper outside their field: it asks what you already know, teaches the missing pieces over a few short rounds, checks 16 dimensions so nothing is skipped, and writes a sourced report with a citation network. Instructions and reports are in Chinese.*
+*A skill for AI agents. It walks a newcomer through a paper outside their field: it asks what you already know, teaches the missing pieces over a few short rounds, checks 16 dimensions so nothing is skipped, and writes a sourced report with a citation network. Instructions and reports are in Chinese.*
 
 ## 安装
 
-```bash
-git clone https://github.com/yue-tsukiii/paper-read.git ~/.claude/skills/paper-read
+把这句话发给你的 AI：
+
+```
+帮我安装这个 skill：https://github.com/yue-tsukiii/paper-read
 ```
 
-然后在 Claude Code 里说「帮我读懂这篇论文」，附上 PDF、arXiv 链接或标题。
+装好后说「帮我读懂这篇论文」，附上 PDF、arXiv 链接或标题。
+
+<details>
+<summary>想自己装</summary>
+
+把整个文件夹放进你的 AI 读 skill 的目录：
+
+```bash
+# Claude Code
+git clone https://github.com/yue-tsukiii/paper-read.git ~/.claude/skills/paper-read
+
+# Codex
+git clone https://github.com/yue-tsukiii/paper-read.git ~/.codex/skills/paper-read
+```
+
+别的 AI 只要能读文件、能运行命令、能上网，让它先读 `SKILL.md` 再照着做就行。目前只在 Claude Code 里完整试过。
+
+</details>
 
 需要 Python 3 和 curl。macOS 不用装别的；其他系统读 PDF、截原图要先装 poppler。付费论文要你自己提供 PDF，它不会绕过付费墙。
 
@@ -113,7 +132,7 @@ flowchart LR
 
 <img src="assets/network.png" width="620" alt="这篇论文的引用关系网">
 
-每条线都是 [OpenAlex](https://openalex.org) 数据库里真实的引用。选哪些论文、怎么分支、一句话说明，是 Claude 整理的。
+每条线都是 [OpenAlex](https://openalex.org) 数据库里真实的引用。选哪些论文、怎么分支、一句话说明，是 AI 整理的。
 
 ## 来源怎么保证
 
