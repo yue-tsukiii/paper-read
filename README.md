@@ -6,7 +6,17 @@
 
 *A Claude Code skill that walks a newcomer through a paper outside their field: it asks what you already know, teaches the missing pieces over a few short rounds, checks 16 dimensions so nothing is skipped, and writes a sourced report with a citation network. Instructions and reports are in Chinese.*
 
-**目录**：[三层结构](#三层结构) · [第一层 流程](#第一层-流程怎么带你读) · [第二层 维度](#第二层-16-个思考维度) · [第三层 报告](#第三层-报告的结构) · [来源怎么保证](#来源怎么保证) · [安装](#安装)
+## 安装
+
+```bash
+git clone https://github.com/yue-tsukiii/paper-read.git ~/.claude/skills/paper-read
+```
+
+然后在 Claude Code 里说「帮我读懂这篇论文」，附上 PDF、arXiv 链接或标题。
+
+需要 Python 3 和 curl。macOS 不用装别的；其他系统读 PDF、截原图要先装 poppler。付费论文要你自己提供 PDF，它不会绕过付费墙。
+
+**目录**：[三层结构](#三层结构) · [第一层 流程](#第一层-流程怎么带你读) · [第二层 维度](#第二层-16-个思考维度) · [第三层 报告](#第三层-报告的结构) · [来源怎么保证](#来源怎么保证)
 
 ## 三层结构
 
@@ -117,16 +127,6 @@ flowchart LR
 | `〔我的解释〕` | 比喻、常识或推断，论文里没有 |
 
 写完用脚本逐条核对这些词是不是真的在那一页。它只能确认「词在不在」，不能确认「说法对不对」，重要的结论请自己翻一眼原文。
-
-## 安装
-
-```bash
-git clone https://github.com/yue-tsukiii/paper-read.git ~/.claude/skills/paper-read
-```
-
-然后在 Claude Code 里说「帮我读懂这篇论文」，附上 PDF、arXiv 链接或标题。
-
-需要 Python 3 和 curl。macOS 不用装别的；其他系统读 PDF、截原图要先装 poppler。付费论文要你自己提供 PDF，它不会绕过付费墙。
 
 ## 文件
 
